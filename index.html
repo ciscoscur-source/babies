@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6e9ec" />
+  <title>Creche dos Bebês ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+    :root {
+      --ink: #594b57;
+      --muted: #8c7a87;
+      --pink: #f4cbd5;
+      --pink-dark: #d98fa5;
+      --cream: #fffaf0;
+      --mint: #d9eee4;
+      --lavender: #e6def4;
+      --blue: #dcebf4;
+      --shadow: 0 16px 40px rgba(91, 68, 86, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      background: #f8edf0;
+    }
+
+    button { font: inherit; }
+
+    .nursery {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 25px clamp(14px, 3vw, 42px) 36px;
+      background:
+        radial-gradient(ellipse at 13% 13%, rgba(255,255,255,.9) 0 4px, transparent 5px) 0 0 / 58px 58px,
+        radial-gradient(ellipse at 82% 20%, rgba(255,255,255,.72) 0 3px, transparent 4px) 0 0 / 73px 73px,
+        linear-gradient(180deg, #f5e8ed 0%, #f8eff0 72%, #e8d8cf 72%, #ddc9bd 100%);
+    }
+
+    .nursery::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 28% 0;
+      opacity: .32;
+      background: repeating-linear-gradient(90deg, transparent 0 88px, rgba(255,255,255,.45) 89px 91px);
+      pointer-events: none;
+    }
+
+    .room-decor { position: absolute; pointer-events: none; z-index: -1; }
+    .cloud {
+      width: 104px; height: 38px; border-radius: 50px;
+      background: rgba(255,255,255,.72);
+      filter: drop-shadow(0 5px 0 rgba(220,190,202,.18));
+    }
+    .cloud::before, .cloud::after {
+      content: ''; position: absolute; bottom: 10px; border-radius: 50%; background: inherit;
+    }
+    .cloud::before { width: 43px; height: 43px; left: 16px; }
+    .cloud::after { width: 55px; height: 55px; right: 12px; }
+    .cloud-a { top: 100px; left: 4%; transform: scale(.8); }
+    .cloud-b { top: 155px; right: 5%; transform: scale(.62); }
+
+    .sun {
+      top: 62px; right: 15%; width: 66px; height: 66px; border-radius: 50%;
+      background: #ffe6a8; box-shadow: 0 0 0 12px rgba(255,230,168,.18), 0 0 0 25px rgba(255,230,168,.1);
+    }
+
+    .mobile-toy {
+      top: -4px; left: 50%; width: 160px; height: 135px; transform: translateX(-50%);
+      border-top: 2px solid rgba(167,133,149,.38);
+    }
+    .mobile-toy::before {
+      content: ''; position: absolute; top: 0; left: 50%; height: 58px; border-left: 2px solid rgba(167,133,149,.38);
+    }
+    .mobile-toy span {
+      position: absolute; top: 51px; width: 24px; height: 24px; border-radius: 8px 50% 50%;
+      background: #f1c7d2; transform: rotate(45deg); box-shadow: 0 4px 0 rgba(135,105,123,.08);
+    }
+    .mobile-toy span:nth-child(1) { left: 17px; top: 72px; background: #cfe8dd; }
+    .mobile-toy span:nth-child(2) { left: 67px; top: 87px; background: #f8dfa1; }
+    .mobile-toy span:nth-child(3) { right: 15px; top: 69px; background: #d8ccef; }
+
+    .floor-toy {
+      bottom: 23px; width: 64px; height: 55px; border-radius: 48% 48% 12px 12px;
+      background: #dca9b7; box-shadow: inset 0 -8px rgba(133,91,111,.08), 0 8px 15px rgba(98,73,77,.1);
+    }
+    .floor-toy::before { content: '✿'; position: absolute; inset: 9px 0 0; text-align: center; color: #fff5ec; font-size: 25px; }
+    .toy-left { bottom: 48px; left: 5%; transform: rotate(-12deg) scale(.85); }
+    .toy-right { bottom: 42px; right: 5%; background: #a9cbbf; transform: rotate(10deg) scale(.95); }
+
+    .page-header {
+      position: relative;
+      max-width: 1260px;
+      margin: 0 auto 26px;
+      text-align: center;
+    }
+
+    .header-label {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 5px 15px; border: 1px solid rgba(198,151,169,.35);
+      border-radius: 999px; background: rgba(255,250,246,.6);
+      color: #a47788; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 7px 0 0;
+      color: #765c6d;
+      font: 800 clamp(2rem, 4vw, 3.15rem)/1 'Baloo 2', cursive;
+      letter-spacing: .015em;
+      text-shadow: 0 3px 0 rgba(255,255,255,.7);
+    }
+    .page-header p { margin: 2px 0 0; color: #9a8290; font-size: .98rem; font-weight: 700; }
+
+    .room-layout {
+      display: grid;
+      grid-template-columns: minmax(122px, 165px) minmax(0, 1fr) minmax(122px, 165px);
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .baby-rail {
+      display: flex; flex-direction: column; align-items: center; gap: 17px;
+    }
+    .baby-list { display: flex; flex-direction: column; align-items: center; gap: 17px; width: 100%; }
+    .rail-title {
+      margin: 0 0 1px; color: #a47f91; font: 800 .9rem 'Baloo 2', cursive;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    .baby-tab {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; width: 126px; min-height: 128px; padding: 9px 8px 8px;
+      border: 1px solid rgba(201,157,174,.55); border-radius: 23px;
+      color: #846a79; background: rgba(255,250,246,.82);
+      box-shadow: 0 7px 0 rgba(187,145,159,.13), 0 10px 22px rgba(99,72,88,.07);
+      cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease;
+    }
+    .baby-tab:hover, .baby-tab:focus-visible {
+      transform: translateY(-5px) rotate(-1deg);
+      border-color: #d99cb0; background: #fffdf8;
+      box-shadow: 0 10px 0 rgba(187,145,159,.1), 0 16px 25px rgba(99,72,88,.12);
+      outline: none;
+    }
+    .baby-tab.is-active {
+      border: 2px solid #d994ab; background: #fff7f6;
+      box-shadow: 0 0 0 5px rgba(245,197,211,.3), 0 8px 0 rgba(187,145,159,.11);
+    }
+    .baby-face { display: block; width: 79px; height: 79px; overflow: visible; transition: transform .22s ease; }
+    .baby-tab:hover .baby-face, .baby-tab:focus-visible .baby-face { transform: scale(1.08) rotate(3deg); }
+    .baby-name { font: 800 .93rem 'Baloo 2', cursive; line-height: 1.05; }
+    .baby-number { color: #b49aa7; font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
+
+    .mouth-happy, .teeth { opacity: 0; transition: opacity .18s ease; }
+    .mouth-sad, .tear { opacity: 1; transition: opacity .18s ease; }
+    .baby-tab:hover .mouth-happy, .baby-tab:focus-visible .mouth-happy,
+    .baby-tab:hover .teeth, .baby-tab:focus-visible .teeth { opacity: 1; }
+    .baby-tab:hover .mouth-sad, .baby-tab:focus-visible .mouth-sad,
+    .baby-tab:hover .tear, .baby-tab:focus-visible .tear { opacity: 0; }
+
+    .computer-zone { min-width: 0; }
+    .computer {
+      position: relative;
+      width: 100%; min-height: 570px;
+      padding: 13px 13px 23px;
+      border: 2px solid rgba(255,255,255,.9); border-radius: 28px;
+      background: linear-gradient(145deg, #fdf8f2, #e9dfe7);
+      box-shadow: 0 20px 0 rgba(153,117,137,.13), 0 28px 48px rgba(92,67,87,.18), inset 0 0 0 1px rgba(185,151,169,.2);
+    }
+    .computer::after {
+      content: ''; position: absolute; left: 50%; bottom: 8px; width: 66px; height: 5px;
+      transform: translateX(-50%); border-radius: 10px; background: #cbb8c6;
+    }
+    .screen {
+      position: relative; min-height: 530px; height: 100%; overflow: hidden;
+      border: 1px solid rgba(160,134,153,.25); border-radius: 18px;
+      background: #fffaf7;
+    }
+    .screen-wallpaper {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.85) 0 3px, transparent 4px) 0 0 / 32px 32px,
+        linear-gradient(140deg, #e2f0e7, #f7e4e9 60%, #e9e3f4);
+    }
+
+    .window {
+      position: relative; z-index: 1; display: flex; flex-direction: column;
+      min-height: 530px; height: 100%; opacity: 0; transform: translateY(17px) scale(.975);
+      pointer-events: none; transition: opacity .28s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .window.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .window-topbar {
+      display: flex; align-items: center; gap: 12px; min-height: 49px; padding: 8px 12px;
+      background: #f3e8ed; border-bottom: 1px solid rgba(161,126,146,.18);
+    }
+    .traffic-lights { display: flex; gap: 5px; flex: 0 0 auto; }
+    .traffic-lights span { width: 9px; height: 9px; border-radius: 50%; background: #e7a5a9; }
+    .traffic-lights span:nth-child(2) { background: #f0d18d; }
+    .traffic-lights span:nth-child(3) { background: #a9d3b8; }
+    .window-tab {
+      display: flex; align-items: center; gap: 7px; min-width: 0; max-width: 250px;
+      padding: 6px 12px; border-radius: 10px 10px 4px 4px; background: #fffaf7;
+      color: #866d7c; font-size: .78rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .window-tab span:last-child { overflow: hidden; text-overflow: ellipsis; }
+    .close-window {
+      margin-left: auto; display: grid; place-items: center; width: 27px; height: 27px;
+      border: 0; border-radius: 8px; background: transparent; color: #9d8291; font-size: 1.1rem; cursor: pointer;
+    }
+    .close-window:hover { background: #ead7df; color: #78586b; }
+
+    .address-bar {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: #fffaf7; border-bottom: 1px solid #f0e5e8;
+      color: #a38d98; font-size: .7rem; font-weight: 700;
+    }
+    .address-pill { flex: 1; padding: 5px 11px; border-radius: 20px; background: #f7f0f1; }
+
+    .window-content {
+      flex: 1; padding: clamp(15px, 2.5vw, 27px); overflow: auto;
+      background: linear-gradient(180deg, rgba(255,250,247,.97), rgba(255,250,247,.94));
+    }
+    .profile-heading {
+      display: flex; align-items: center; gap: 17px; margin-bottom: 20px;
+      padding: 16px 18px; border: 1px solid #f0dce2; border-radius: 19px;
+      background: linear-gradient(105deg, #fff0f2, #f2f0fb 65%, #edf7f0);
+    }
+    .profile-heading .baby-face { flex: 0 0 auto; width: 89px; height: 89px; }
+    .profile-kicker { margin: 0 0 1px; color: #b28b9c; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .profile-heading h2 { margin: 0; color: #775d6e; font: 800 clamp(1.5rem, 3vw, 2.1rem)/1.05 'Baloo 2', cursive; }
+    .profile-heading p { margin: 5px 0 0; color: #9b8390; font-size: .85rem; font-weight: 700; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .info-card {
+      min-width: 0; padding: 14px 15px; border: 1px solid #eee2e5; border-radius: 15px;
+      background: #fff; box-shadow: 0 4px 12px rgba(109,82,99,.045);
+    }
+    .info-card.wide { grid-column: 1 / -1; }
+    .info-card h3 {
+      display: flex; align-items: center; gap: 7px; margin: 0 0 7px;
+      color: #967487; font: 800 .98rem 'Baloo 2', cursive;
+    }
+    .info-card p { margin: 0; color: #796c75; font-size: .84rem; line-height: 1.55; white-space: pre-line; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 5px 9px; border-radius: 20px; background: #f8edf1; color: #987487; font-size: .73rem; font-weight: 800; }
+    .tag:nth-child(3n + 2) { background: #edf5ef; color: #739482; }
+    .tag:nth-child(3n) { background: #f1eef9; color: #8878a5; }
+
+    .taskbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 14px; border-top: 1px solid #eee1e7; background: #f8eff2;
+      color: #a58d9b; font-size: .67rem; font-weight: 800;
+    }
+    .taskbar-brand { display: flex; align-items: center; gap: 6px; }
+    .taskbar-dot { width: 7px; height: 7px; border-radius: 50%; background: #b8d8c5; }
+
+    .welcome-screen {
+      position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 30px; text-align: center;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .welcome-screen.is-hidden { opacity: 0; transform: scale(.96); pointer-events: none; }
+    .welcome-illustration { position: relative; width: 150px; height: 135px; margin-bottom: 8px; }
+    .welcome-illustration .rainbow {
+      position: absolute; left: 24px; bottom: 10px; width: 102px; height: 82px;
+      border: 11px solid #f4cbd5; border-bottom: 0; border-radius: 100px 100px 0 0;
+      box-shadow: inset 0 0 0 9px #fff5db, 0 0 0 9px #d9eee4;
+    }
+    .welcome-illustration .star { position: absolute; color: #e2bd73; font-size: 25px; }
+    .welcome-illustration .star.one { left: 6px; top: 9px; }
+    .welcome-illustration .star.two { right: 1px; top: 25px; font-size: 18px; }
+    .welcome-illustration .heart { position: absolute; bottom: 0; left: 64px; color: #d88fa5; font-size: 27px; }
+    .welcome-screen h2 { margin: 5px 0 0; color: #806477; font: 800 1.7rem 'Baloo 2', cursive; }
+    .welcome-screen p { max-width: 320px; margin: 5px 0 0; color: #a08b97; font-size: .88rem; line-height: 1.5; }
+    .welcome-hint { margin-top: 17px; padding: 8px 13px; border: 1px dashed #d6b5c2; border-radius: 20px; color: #a67f91; font-size: .73rem; font-weight: 800; }
+
+    .room-footer { margin: 24px auto 0; text-align: center; color: #a78d98; font-size: .76rem; font-weight: 700; }
+    .room-footer span { color: #d28da4; }
+
+    @media (max-width: 920px) {
+      .room-layout { grid-template-columns: 105px minmax(0, 1fr) 105px; gap: 10px; }
+      .baby-tab { width: 100px; min-height: 112px; border-radius: 19px; }
+      .baby-face { width: 68px; height: 68px; }
+      .computer { min-height: 600px; }
+      .screen, .window { min-height: 560px; }
+    }
+
+    @media (max-width: 680px) {
+      .nursery { padding: 20px 12px 25px; }
+      .page-header { margin-bottom: 18px; }
+      .mobile-toy { opacity: .45; }
+      .sun { right: 6%; transform: scale(.7); }
+      .room-layout { display: flex; flex-direction: column; align-items: stretch; gap: 15px; }
+      .computer-zone { order: 0; }
+      .baby-rail { order: 1; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .baby-rail.right-rail { order: 2; }
+      .rail-title { flex: 0 0 100%; text-align: center; margin-bottom: 2px; }
+      .baby-list { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .baby-tab { width: 91px; min-height: 99px; padding: 6px 5px; }
+      .baby-face { width: 61px; height: 61px; }
+      .baby-name { font-size: .82rem; }
+      .computer { min-height: 575px; padding: 8px 8px 20px; border-radius: 22px; }
+      .screen, .window { min-height: 545px; }
+      .window-content { padding: 13px; }
+      .profile-heading { gap: 10px; padding: 12px; }
+      .profile-heading .baby-face { width: 70px; height: 70px; }
+      .info-grid { gap: 8px; }
+      .info-card { padding: 11px; }
+      .info-card h3 { font-size: .88rem; }
+      .info-card p { font-size: .78rem; }
+      .welcome-screen { padding: 18px; }
+      .room-footer { margin-top: 17px; }
+    }
+
+    @media (max-width: 390px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card.wide { grid-column: auto; }
+      .baby-tab { width: 83px; }
+      .window-tab { max-width: 165px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nursery">
+    <div class="room-decor cloud cloud-a"></div>
+    <div class="room-decor cloud cloud-b"></div>
+    <div class="room-decor sun"></div>
+    <div class="room-decor mobile-toy"><span></span><span></span><span></span></div>
+    <div class="room-decor floor-toy toy-left"></div>
+    <div class="room-decor floor-toy toy-right"></div>
+
+    <header class="page-header">
+      <div class="header-label">♡ nosso cantinho especial ♡</div>
+      <h1>Creche dos Bebês</h1>
+      <p>cada rostinho guarda uma historinha!</p>
+    </header>
+
+    <main class="room-layout">
+      <aside class="baby-rail left-rail" aria-label="Bebês do lado esquerdo">
+        <h2 class="rail-title">Turminha A</h2>
+        <div id="leftBabies" class="baby-list"></div>
+      </aside>
+
+      <section class="computer-zone" aria-label="Ficha do bebê selecionado">
+        <div class="computer">
+          <div class="screen">
+            <div class="screen-wallpaper"></div>
+
+            <div id="welcomeScreen" class="welcome-screen">
+              <div class="welcome-illustration" aria-hidden="true">
+                <span class="star one">✦</span><span class="star two">✧</span>
+                <div class="rainbow"></div><span class="heart">♥</span>
+              </div>
+              <h2>Quem vamos conhecer?</h2>
+              <p>Escolha um dos bebês nas abinhas ao lado. A fichinha dele vai aparecer aqui, como uma janelinha de computador!</p>
+              <div class="welcome-hint">☝ clique em um rostinho para começar</div>
+            </div>
+
+            <div id="babyWindow" class="window" aria-live="polite" aria-hidden="true">
+              <div class="window-topbar">
+                <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="window-tab"><span>🧸</span><span id="tabTitle">Ficha do bebê</span></div>
+                <button class="close-window" id="closeWindow" type="button" aria-label="Fechar ficha">×</button>
+              </div>
+              <div class="address-bar"><span>‹</span><span>›</span><span>↻</span><div class="address-pill">♡ creche.local / fichinha-do-bebe</div><span>☆</span></div>
+              <div class="window-content" id="babyInfo"></div>
+              <div class="taskbar">
+                <div class="taskbar-brand"><span class="taskbar-dot"></span> Cantinho dos Bebês</div>
+                <span id="taskbarBaby">nenhum bebê aberto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="baby-rail right-rail" aria-label="Bebês do lado direito">
+        <h2 class="rail-title">Turminha B</h2>
+        <div id="rightBabies" class="baby-list"></div>
+      </aside>
+    </main>
+
+    <footer class="room-footer">feito com carinho <span>♥</span> um bercinho para cada história</footer>
+  </div>
+
+  <script>
+    /*
+      PERSONALIZE OS BEBÊS AQUI!
+      Você pode trocar nomes, idades, descrições, gostos e curiosidades.
+      Os três primeiros aparecem à esquerda e os três últimos à direita.
+    */
+    const babies = [
+      {
+        id: 1, name: 'Bebê 01', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Escreva aqui uma apresentação do bebê. Conte um pouquinho sobre sua história e seu jeitinho.',
+        personality: ['carinhoso(a)', 'curioso(a)', 'brincalhão(ona)'],
+        likes: ['brinquedos', 'colo', 'musiquinhas'], dislikes: ['barulhos altos', 'ficar com sono'],
+        curiosities: 'Adicione aqui uma curiosidade especial sobre este bebê.', notes: 'Anotações extras, detalhes importantes ou pequenas memórias.'
+      },
+      {
+        id: 2, name: 'Bebê 02', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Conte aqui como é este bebê, o que o torna especial e um pouco de sua trajetória.',
+        personality: ['sapeca', 'doce', 'observador(a)'],
+        likes: ['historinhas', ' bichinhos', 'passeios'], dislikes: ['esperar muito', 'comidinhas frias'],
+        curiosities: 'Uma mania, hábito ou detalhe engraçadinho deste bebê.', notes: 'Use este espaço para qualquer informação adicional.'
+      },
+      {
+        id: 3, name: 'Bebê 03', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Este espaço é para a descrição principal. Você pode escrever um texto curto ou mais detalhado.',
+        personality: ['tranquilo(a)', 'afetuoso(a)', 'esperto(a)'],
+        likes: ['colo quentinho', 'desenhos', 'frutinhas'], dislikes: ['frio', 'acordar cedo'],
+        curiosities: 'Escreva uma curiosidade ou uma lembrança marcante.', notes: 'Outros detalhes que você queira guardar.'
+      },
+      {
+        id: 4, name: 'Bebê 04', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Apresente o bebê aqui. Fale sobre sua personalidade, família ou história.',
+        personality: ['aventureiro(a)', 'risonho(a)', 'criativo(a)'],
+        likes: ['água', 'bolinhas', 'dançar'], dislikes: ['banho demorado', 'dividir brinquedos'],
+        curiosities: 'Qual é aquele detalhe que todo mundo deveria saber?', notes: 'Mais informações sobre o bebê.'
+      },
+      {
+        id: 5, name: 'Bebê 05', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Escreva aqui a história e as características deste pequeno integrante da creche.',
+        personality: ['meigo(a)', 'determinado(a)', 'engraçadinho(a)'],
+        likes: ['ursinhos', 'canções', 'carinho'], dislikes: ['sono interrompido', 'verduras'],
+        curiosities: 'Uma curiosidade especial para completar a fichinha.', notes: 'Anotações e observações livres.'
+      },
+      {
+        id: 6, name: 'Bebê 06', age: 'Preencha a idade', birthday: '00/00/0000', nickname: 'Apelido aqui',
+        about: 'Descreva aqui o bebê e tudo aquilo que faz parte de sua personalidade.',
+        personality: ['animado(a)', 'gentil', 'brincalhão(ona)'],
+        likes: ['massinha', 'música', ' colo'], dislikes: ['sustos', 'ficar sozinho(a)'],
+        curiosities: 'Inclua aqui uma informação divertida ou importante.', notes: 'Qualquer outra informação pode ficar neste campo.'
+      }
+    ];
+
+    const palettes = [
+      { skin: '#f6d2b7', hair: '#8c5a48', bow: '#e9a9b9' },
+      { skin: '#d99e79', hair: '#493b36', bow: '#a8cdbb' },
+      { skin: '#f1c7a8', hair: '#b47b4b', bow: '#c8b8e5' },
+      { skin: '#efc6a6', hair: '#59433b', bow: '#edc77f' },
+      { skin: '#c88969', hair: '#302b2a', bow: '#e8a9b7' },
+      { skin: '#f4d7bd', hair: '#a97852', bow: '#a8c7df' }
+    ];
+
+    function babyFace(id, extraClass = '') {
+      const colors = palettes[(id - 1) % palettes.length];
+      return `
+        <svg class="baby-face ${extraClass}" viewBox="0 0 100 100" role="img" aria-label="Rostinho do ${babies[id - 1].name}">
+          <ellipse cx="50" cy="92" rx="31" ry="5" fill="#9d7f8a" opacity=".12" />
+          <path d="M18 47 C12 22 29 9 50 9 C73 9 89 25 82 51 L77 74 L24 74 Z" fill="${colors.hair}" />
+          <ellipse cx="19" cy="53" rx="8" ry="12" fill="${colors.skin}" />
+          <ellipse cx="81" cy="53" rx="8" ry="12" fill="${colors.skin}" />
+          <ellipse cx="50" cy="52" rx="32" ry="37" fill="${colors.skin}" />
+          <path d="M20 38 C22 15 39 8 54 11 C70 12 82 24 80 42 C72 32 64 29 57 27 C45 36 33 35 20 38Z" fill="${colors.hair}" />
+          <path d="M26 28 C33 17 44 14 54 18" fill="none" stroke="${colors.hair}" stroke-width="5" stroke-linecap="round" />
+          <circle cx="37" cy="49" r="3.2" fill="#493a3c" />
+          <circle cx="63" cy="49" r="3.2" fill="#493a3c" />
+          <circle cx="36" cy="48" r="1" fill="#fff" />
+          <circle cx="62" cy="48" r="1" fill="#fff" />
+          <path d="M29 43 L41 40" stroke="#6d4e4b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M59 40 L71 43" stroke="#6d4e4b" stroke-width="2.5" stroke-linecap="round" />
+          <ellipse cx="31" cy="61" rx="6" ry="3.5" fill="#e99c9d" opacity=".45" />
+          <ellipse cx="69" cy="61" rx="6" ry="3.5" fill="#e99c9d" opacity=".45" />
+          <path class="tear" d="M27 55 C23 61 24 65 28 65 C32 65 32 61 27 55Z M73 55 C69 61 70 65 74 65 C78 65 78 61 73 55Z" fill="#91c4d8" />
+          <path class="mouth-sad" d="M39 72 Q50 61 61 72" fill="none" stroke="#8b535b" stroke-width="3.5" stroke-linecap="round" />
+          <path class="mouth-happy" d="M36 66 Q50 87 64 66 Q61 83 50 84 Q39 83 36 66Z" fill="#8e4e59" />
+          <path class="teeth" d="M42 68 Q50 73 58 68 L57 73 Q50 77 43 73Z" fill="#fffaf2" />
+          <path d="M19 26 C14 18 18 11 27 12 C29 3 42 2 47 10 C53 1 67 5 68 14 C78 11 85 18 81 27 C66 22 36 24 19 26Z" fill="${colors.hair}" />
+          <path d="M72 20 Q85 8 89 20 Q89 31 77 31Z" fill="${colors.bow}" stroke="#fff4ee" stroke-width="2" />
+          <circle cx="77" cy="26" r="3" fill="#fff4ee" />
+        </svg>`;
+    }
+
+    function makeBabyButton(baby) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'baby-tab';
+      button.dataset.babyId = baby.id;
+      button.setAttribute('aria-label', `Abrir ficha de ${baby.name}`);
+      button.innerHTML = `${babyFace(baby.id)}<span class="baby-name">${baby.name}</span><span class="baby-number">BB 0${baby.id}</span>`;
+      button.addEventListener('click', () => openBaby(baby.id));
+      return button;
+    }
+
+    babies.slice(0, 3).forEach(baby => document.getElementById('leftBabies').appendChild(makeBabyButton(baby)));
+    babies.slice(3).forEach(baby => document.getElementById('rightBabies').appendChild(makeBabyButton(baby)));
+
+    const babyWindow = document.getElementById('babyWindow');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const babyInfo = document.getElementById('babyInfo');
+    const tabTitle = document.getElementById('tabTitle');
+    const taskbarBaby = document.getElementById('taskbarBaby');
+    const closeWindow = document.getElementById('closeWindow');
+
+    function makeTags(items) {
+      return items.map(item => `<span class="tag">${escapeHTML(item.trim())}</span>`).join('');
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      })[char]);
+    }
+
+    function openBaby(id) {
+      const baby = babies.find(item => item.id === id);
+      if (!baby) return;
+
+      document.querySelectorAll('.baby-tab').forEach(button => {
+        const active = Number(button.dataset.babyId) === id;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      tabTitle.textContent = baby.name;
+      taskbarBaby.textContent = `ficha aberta: ${baby.name}`;
+      babyInfo.innerHTML = `
+        <div class="profile-heading">
+          ${babyFace(baby.id)}
+          <div>
+            <p class="profile-kicker">fichinha do bebê · bb 0${baby.id}</p>
+            <h2>${escapeHTML(baby.name)}</h2>
+            <p>${escapeHTML(baby.nickname)} · ${escapeHTML(baby.age)}</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>♡ Dados do bebê</h3>
+            <p><strong>Idade:</strong> ${escapeHTML(baby.age)}<br><strong>Aniversário:</strong> ${escapeHTML(baby.birthday)}<br><strong>Apelido:</strong> ${escapeHTML(baby.nickname)}</p>
+          </article>
+          <article class="info-card">
+            <h3>✿ Personalidade</h3>
+            <div class="tag-list">${makeTags(baby.personality)}</div>
+          </article>
+          <article class="info-card wide">
+            <h3>☁ Sobre o bebê</h3>
+            <p>${escapeHTML(baby.about)}</p>
+          </article>
+          <article class="info-card">
+            <h3>♡ Gosta de</h3>
+            <div class="tag-list">${makeTags(baby.likes)}</div>
+          </article>
+          <article class="info-card">
+            <h3>☹ Não gosta de</h3>
+            <div class="tag-list">${makeTags(baby.dislikes)}</div>
+          </article>
+          <article class="info-card">
+            <h3>✧ Curiosidades</h3>
+            <p>${escapeHTML(baby.curiosities)}</p>
+          </article>
+          <article class="info-card">
+            <h3>📒 Anotações</h3>
+            <p>${escapeHTML(baby.notes)}</p>
+          </article>
+        </div>`;
+
+      welcomeScreen.classList.add('is-hidden');
+      babyWindow.classList.add('is-open');
+      babyWindow.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeBabyWindow() {
+      babyWindow.classList.remove('is-open');
+      babyWindow.setAttribute('aria-hidden', 'true');
+      welcomeScreen.classList.remove('is-hidden');
+      document.querySelectorAll('.baby-tab').forEach(button => {
+        button.classList.remove('is-active');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      taskbarBaby.textContent = 'nenhum bebê aberto';
+    }
+
+    closeWindow.addEventListener('click', closeBabyWindow);
+  </script>
+</body>
+</html>
